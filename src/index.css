@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Design tokens – used as Tailwind classes, e.g. bg-ink, text-brand, font-display */
+@theme {
+  --color-brand: #ff4655;
+  --color-brand-dark: #d93a48;
+  --color-ink: #0f1923;
+  --color-panel: #1a2733;
+  --color-panel-light: #243442;
+  --color-cream: #ece8e1;
+  --color-muted: #8b978f;
+
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.45s ease-out both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-ink text-cream font-sans antialiased;
+  }
+  ::selection { @apply bg-brand text-white; }
+}
+
+@layer components {
+  /* Angled "Valorant style" button */
+  .btn-angled {
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%);
+  }
+  /* Small diagonal stripe accent used behind headings */
+  .stripe-bg {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgba(255, 70, 85, 0.08) 0 2px,
+      transparent 2px 12px
+    );
+  }
+}
